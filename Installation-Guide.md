@@ -55,13 +55,11 @@ By default, the munged daemon uses the following system directories:
 
   This directory contains the Unix domain socket for clients to communicate with the daemon.  It also contains the daemon's pid file.  This directory must allow execute permissions for all.  The recommended permissions for it are 0755.
 
-These directories must be owned by the user that the munged daemon will run as.  They cannot allow write permissions for group or other (unless the sticky-bit is set).  In addition, all of their parent directories in the
-path on up to the root directory must be owned by either root or the user that the munged daemon will run as.  None of these directories can allow write permissions for group or other (unless the sticky-bit is set).
+These directories must be owned by the user that the munged daemon will run as.  They cannot allow write permissions for group or other (unless the sticky-bit is set).  In addition, all of their parent directories in the path on up to the root directory must be owned by either root or the user that the munged daemon will run as.  None of these directories can allow write permissions for group or other (unless the sticky-bit is set).
 
 ### Creating a Secret Key ###
 
-A security realm encompasses a group of hosts having common users and groups.  It is defined by a shared cryptographic key.  Credentials are valid only within a security realm.  All munged daemons within a security realm
-must possess the same secret key.
+A security realm encompasses a group of hosts having common users and groups.  It is defined by a shared cryptographic key.  Credentials are valid only within a security realm.  All munged daemons within a security realm must possess the same secret key.
 
 By default, the secret key resides in `/etc/munge/munge.key`.  This location can be overridden on the munged command-line or via the init script as detailed in the [Starting the Daemon](#starting-the-daemon) section below.
 
@@ -115,4 +113,4 @@ If you encounter problems, check if the munged daemon is running (`/etc/init.d/m
 
 ### Using MUNGE ###
 
-Applications written in C/C++ can use the interface provided by [\<munge.h\>](https://github.com/dun/munge/blob/master/src/libmunge/munge.h) and link against *libmunge*.  Scripts can invoke the [munge](Man-1-Munge) and [unmunge](Man-1-Unmunge) executables -- specify `-h` or `--help` for usage information, or [Read The Fine Manpages](Man-Pages).
+Applications written in C/C++ can use the interface provided by [\<munge.h\>](../blob/master/src/libmunge/munge.h) and link against *libmunge*.  Scripts can invoke the [munge](Man-1-munge) and [unmunge](Man-1-unmunge) executables -- specify `-h` or `--help` for usage information, or Read The Fine Manpages.
