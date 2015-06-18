@@ -58,7 +58,7 @@ The following context options can be queried via **munge_ctx_get()** or specifie
   Get or set the compression type (cf., [Compression Types](#compression-types)).
 
 * **MUNGE_OPT_REALM**, _char *_  
-  Get or set the security realm, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.  <font color='red'>Not currently supported.</font>
+  Get or set the security realm, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.  *Not currently supported.*
 
 * **MUNGE_OPT_TTL**, *int*  
   Get or set the time-to-live (in seconds) (cf., [TTL Types](#ttl-types)).  This value controls how long the credential is valid once it has been encoded.
