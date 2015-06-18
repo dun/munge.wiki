@@ -76,10 +76,10 @@ The following context options can be queried via **munge_ctx_get()** or specifie
   Get or set the local domain socket for connecting with **[munged](Man-8-munged)**, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.
 
 * **MUNGE_OPT_UID_RESTRICTION**, *uid_t*  
-  Get or set the UID allowed to decode the credential (cf., [UID & GID Types](#uid-&-gid-types)).  This value will be matched against the effective user ID of the process requesting the credential decode.
+  Get or set the UID allowed to decode the credential (cf., [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective user ID of the process requesting the credential decode.
 
 * **MUNGE_OPT_GID_RESTRICTION**, *gid_t*  
-  Get or set the GID allowed to decode the credential (cf., [UID & GID Types](#uid-&-gid-types)).  This value will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
+  Get or set the GID allowed to decode the credential (cf., [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
 
 ### Cipher Types ###
 
