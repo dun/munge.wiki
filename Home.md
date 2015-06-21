@@ -2,5 +2,5 @@ MUNGE *(MUNGE Uid 'N' Gid Emporium)* is an authentication service for creating a
 
 * [[Overview|Man-7-munge]]
 * [[Installation Guide]]
-* [[License Info]]
+* [[License Information|License Info]]
 * [Latest Release](../releases/latest)
