@@ -62,7 +62,7 @@ When a credential is validated, **munged** first checks the message authenticati
   Specify the number of threads to spawn for processing credential requests.
 
 * **--pid-file** *path*  
-  Specify an alternate pathname for storing the Process ID of the daemon.
+  Specify an alternate pathname for storing the Process ID of the daemon.  _[Added in 0.5.12]_
 
 * **--syslog**  
   Redirect log messages to syslog when the daemon is running in the background.
