@@ -52,8 +52,8 @@ When a credential is validated, **munged** first checks the message authenticati
 * **--group-update-time** *integer*  
   Specify the number of seconds between updates to the supplementary group membership mapping; this mapping is used when restricting credentials by GID.  A value of 0 causes it to be computed initially but never updated (unless triggered by a **SIGHUP**).  A value of -1 causes it to be disabled.
 
-* **--key-file** *file*  
-  Specify an alternate secret key file.
+* **--key-file** *path*  
+  Specify an alternate pathname to the secret key file.
 
 * **--max-ttl** *integer*  
   Specify the maximum allowable time-to-live value (in seconds) for a credential.  This setting has an upper-bound imposed by the hard-coded `MUNGE_MAXIMUM_TTL` value.  Reducing it will limit the maximum growth of the credential replay cache.  This is viable if clocks within the MUNGE realm can be kept in sync with minimal skew.  _[Added in 0.5.12]_
