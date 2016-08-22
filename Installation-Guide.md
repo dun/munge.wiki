@@ -15,6 +15,14 @@ MUNGE can be installed using one of the following methods:
 [Gentoo](https://packages.gentoo.org/package/sys-auth/munge), and
 [Ubuntu](http://packages.ubuntu.com/search?keywords=munge&searchon=sourcenames&exact=1&suite=all&section=all).
 
+  On FreeBSD, install the binary package with [`pkg`](https://www.freebsd.org/doc/handbook/pkgng-intro.html):
+
+  `# pkg install munge`
+
+  On [NetBSD](http://ftp.netbsd.org/pub/pkgsrc/current/pkgsrc/security/munge/README.html), install the binary package with `pkg_add` or `pkgin`:
+
+  `# pkgin install munge`
+
 * RPMs:
 
   Build binary RPMs from the tarball:
@@ -32,6 +40,14 @@ MUNGE can be installed using one of the following methods:
   Edit `src/libcommon/munge_defs.h` to customize values if necessary.  To compile the software, execute the following command; note that "`make install`" will require root privileges:
 
   `$ ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var && make && sudo make install`
+
+  On [FreeBSD](http://portsmon.freebsd.org/portoverview.py?category=security&portname=munge), compile and install with the [Ports Collection](https://www.freebsd.org/doc/handbook/ports-using.html):
+
+  `# cd /usr/ports/security/munge && make install`
+
+  On [NetBSD](http://pkgsrc.se/security/munge), compile and install with [pkgsrc](https://www.netbsd.org/docs/pkgsrc/):
+
+  `# cd /usr/pkgsrc/security/munge && make install`
 
 ### Securing the Installation ###
 
