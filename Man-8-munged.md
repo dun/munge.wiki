@@ -56,7 +56,7 @@ When a credential is validated, **munged** first checks the message authenticati
   Specify an alternate pathname to the key file.
 
 * **--log-file** *path*  
-  Specify an alternate pathname to the log file. _[Added in 0.5.13]_
+  Specify an alternate pathname to the log file.  _[Added in 0.5.13]_
 
 * **--max-ttl** *integer*  
   Specify the maximum allowable time-to-live value (in seconds) for a credential.  This setting has an upper-bound imposed by the hard-coded `MUNGE_MAXIMUM_TTL` value.  Reducing it will limit the maximum growth of the credential replay cache.  This is viable if clocks within the MUNGE realm can be kept in sync with minimal skew.  _[Added in 0.5.12]_
@@ -68,10 +68,13 @@ When a credential is validated, **munged** first checks the message authenticati
   Specify an alternate pathname for storing the Process ID of the daemon.  _[Added in 0.5.12]_
 
 * **--seed-file** *path*  
-  Specify an alternate pathname to the PRNG seed file. _[Added in 0.5.13]_
+  Specify an alternate pathname to the PRNG seed file.  _[Added in 0.5.13]_
 
 * **--syslog**  
   Redirect log messages to syslog when the daemon is running in the background.
+
+* **--trusted-group**  
+  Specify the group name or GID of the "trusted group".  This is used for permission checks on a directory hierarchy.  Directories with group write permissions are allowed if they are owned by the trusted group (or the sticky bit is set).  _[Added in 0.5.13]_
 
 ### Signals ###
 
