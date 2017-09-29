@@ -73,7 +73,7 @@ When a credential is validated, **munged** first checks the message authenticati
 * **--syslog**  
   Redirect log messages to syslog when the daemon is running in the background.
 
-* **--trusted-group**  
+* **--trusted-group** *group*  
   Specify the group name or GID of the "trusted group".  This is used for permission checks on a directory hierarchy.  Directories with group write permissions are allowed if they are owned by the trusted group (or the sticky bit is set).  _[Added in 0.5.13]_
 
 ### Signals ###
