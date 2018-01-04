@@ -66,7 +66,7 @@ By default, payload input is read from stdin and the credential is written to st
   Specify the group name or GID under which to request the credential.  This requires root privileges or the `CAP_SETGID` capability.
 
 * **-t, --ttl** *integer*  
-  Specify the time-to-live (in seconds).  This controls how long the credential is valid once it has been encoded.  A value of 0 selects the default TTL.  A value of -1 selects the maximum allowed TTL.
+  Specify the time-to-live (in seconds).  This controls how long the credential is valid once it has been encoded.  A value of 0 selects the default TTL.  A value of -1 selects the maximum allowed TTL.  Note that **[munged](Man-8-munged)** can impose a maximum allowable TTL for all credentials which may be smaller than this value.
 
 * **-S, --socket** *path*  
   Specify the local domain socket for connecting with **[munged](Man-8-munged)**.

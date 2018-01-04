@@ -27,7 +27,7 @@ By default, the credential is read from stdin and the metadata and payload are w
   Input the credential from the specified file.
 
 * **-n, --no-output**  
-  Discard all output.
+  Discard all output, both metadata and payload.
 
 * **-m, --metadata** *file*  
   Output metadata to the specified file.
@@ -36,7 +36,7 @@ By default, the credential is read from stdin and the metadata and payload are w
   Output the payload to the specified file.
 
 * **-k, --keys** *string*  
-  Specify a subset of metadata keys to output.  The keys are case-insensitive and delimited by whitespace, commas, semicolons, or periods -- as long as the string is treated as a single argument by the shell (e.g., enclosed by quotes).  If a subset is not specified, all available keys are selected by default.
+  Specify a subset of metadata keys to output.  The keys are case-insensitive and delimited by whitespace, commas, semicolons, or periods -- as long as the string is treated as a single argument by the shell (e.g., enclosed by quotes).  Invalid keys are ignored.  If a subset is not specified, all available keys are selected by default.
 
 * **-K, --list-keys**  
   Display a list of metadata keys.
