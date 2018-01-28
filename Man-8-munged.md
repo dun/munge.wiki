@@ -35,7 +35,7 @@ When a credential is validated, **munged** first checks the message authenticati
   Lock all current and future pages in the virtual memory address space.  Access to locked pages will never be delayed by a page fault.  This can improve performance and help the daemon remain responsive when the system is under heavy memory pressure.  This typically requires root privileges or the `CAP_IPC_LOCK` capability.
 
 * **-s, --stop**  
-  Stop the daemon bound to the socket and wait for it to shut down.  Use the **--socket** option to target a daemon bound to a non-default socket location.  This option exits with a zero status if the specified daemon was successfully stopped, or a non-zero status otherwise.  _[Added in 0.5.14]_
+  Stop the daemon bound to the socket and wait for it to shut down.  Use with the **--socket** option to target a daemon bound to a non-default socket location.  This option exits with a zero status if the specified daemon was successfully stopped, or a non-zero status otherwise.  _[Added in 0.5.14]_
 
 * **-S, --socket** *path*  
   Specify the local domain socket for communicating with clients.
