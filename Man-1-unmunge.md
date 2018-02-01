@@ -41,6 +41,9 @@ By default, the credential is read from stdin and the metadata and payload are w
 * **-K, --list-keys**  
   Display a list of metadata keys.
 
+* **-N, --numeric**  
+Display metadata values numerically.  This omits conversions from IP addresses to hostnames, seconds to date and time strings, UIDs to user names, GIDs to group names, and cipher/mac/zip type lookups.  _[Added in 0.5.14]_
+
 * **-S, --socket** *path*  
   Specify the local domain socket for connecting with **[munged](Man-8-munged)**. 
 
