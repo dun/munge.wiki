@@ -21,3 +21,6 @@
 
 - [munged(8)](Man-8-munged)  
   MUNGE daemon
+
+- [mungekey(8)](Man-8-mungekey)  
+  MUNGE key management utility
