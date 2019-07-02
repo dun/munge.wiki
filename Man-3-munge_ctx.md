@@ -130,7 +130,7 @@ The message authentication code (MAC) is a required component of the credential;
 If a compression type is specified, a payload-bearing credential will be compressed accordingly.  However, if the resulting compressed data is larger than the original uncompressed data, the uncompressed data will be restored and compression will be disabled for that credential.
 
 * **MUNGE_ZIP_NONE**  
-    Specify that compression is to be disabled.  This is the recommended setting unless there is a payload of sufficient size to compress.
+  Specify that compression is to be disabled.  This is the recommended setting unless there is a payload of sufficient size to compress.
 
 * **MUNGE_ZIP_DEFAULT**  
   Specify the default according to the **[munged](Man-8-munged)** configuration.

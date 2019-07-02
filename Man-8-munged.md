@@ -11,26 +11,26 @@ munged -- MUNGE daemon
 The **munged** daemon is responsible for authenticating local MUNGE clients and servicing their credential encode & decode requests.  All **munged** daemons within a security realm share a secret key.  This key is used to protect the contents of a credential.
 
 When a credential is created, **munged** embeds metadata within it including the effective UID and GID of the requesting client (as determined by **munged**) and the current time (as determined by the local clock).  It then compresses the data, computes a message authentication code, encrypts the data, and base64-encodes the result before returning the credential to the client.
-  
+
 When a credential is validated, **munged** first checks the message authentication code to ensure the credential has not been subsequently altered.  Next, it checks the embedded UID/GID restrictions to determine whether the requesting client is allowed to decode it.  Then, it checks the embedded encode time against the current time; if this difference exceeds the embedded time-to-live, the credential has expired.  Finally, it checks whether this credential has been previously decoded on this host; if so, the credential has been replayed.  If all checks pass, the credential metadata and payload are returned to the client.
 
 ### Options ###
-  
+
 * **-h, --help**  
   Display a summary of the command-line options.
 
 * **-L, --license**  
   Display license information.
-  
+
 * **-V, --version**  
   Display version information.
-  
+
 * **-f, --force**  
   Force the daemon to run if at all possible.  This overrides warnings for an existing local domain socket, a lack of entropy for the PRNG, and insecure file/directory permissions.  Use with caution as overriding these warnings can affect security.
-  
+
 * **-F, --foreground**  
   Run the daemon in the foreground.
-  
+
 * **-M, --mlockall**  
   Lock all current and future pages in the virtual memory address space.  Access to locked pages will never be delayed by a page fault.  This can improve performance and help the daemon remain responsive when the system is under heavy memory pressure.  This typically requires root privileges or the `CAP_IPC_LOCK` capability.
 

@@ -39,10 +39,10 @@ The **munge_strerror()** function returns a pointer to a NUL-terminated constant
 
 * **EMUNGE_SNAFU**  
   Internal error.
-  
+
 * **EMUNGE_BAD_ARG**  
   Invalid argument.
-  
+
 * **EMUNGE_BAD_LENGTH**  
   Exceeded the maximum message length as specified by the **[munged](Man-8-munged)** configuration.
 
@@ -53,10 +53,10 @@ The **munge_strerror()** function returns a pointer to a NUL-terminated constant
   Unable to allocate the requisite memory.
 
 * **EMUNGE_SOCKET**  
-  Unable to communicate with the daemon on the domain socket. 
+  Unable to communicate with the daemon on the domain socket.
 
 * **EMUNGE_BAD_CRED**  
-  The credential does not match the specified format.   
+  The credential does not match the specified format.
 
 * **EMUNGE_BAD_VERSION**  
   The credential contains an unsupported version number.
@@ -72,10 +72,10 @@ The **munge_strerror()** function returns a pointer to a NUL-terminated constant
 
 * **EMUNGE_BAD_REALM**  
   The credential contains an unrecognized security realm.
-  
+
 * **EMUNGE_CRED_INVALID**  
   The credential is invalid.  This means the credential could not be successfully decoded.  More than likely, the secret keys on the encoding and decoding hosts do not match.  Another possibility is that the credential has been altered since it was encoded.
-  
+
 * **EMUNGE_CRED_EXPIRED**  
   The credential has expired.  This means more than TTL seconds have elapsed since the credential was encoded.  Another possibility is that the clocks on the encoding and decoding hosts are out of sync.
 
@@ -105,9 +105,9 @@ The following example program illustrates the use of a MUNGE credential to ascer
       munge_err_t  err;
       uid_t        uid;
       gid_t        gid;
-  
+
       err = munge_encode (&cred, NULL, NULL, 0);
-  
+
       if (err != EMUNGE_SUCCESS) {
           fprintf (stderr, "ERROR: %s\n", munge_strerror (err));
           exit (1);

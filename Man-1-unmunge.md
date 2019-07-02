@@ -13,16 +13,16 @@ The **unmunge** program validates a MUNGE credential (e.g., one created by the *
 By default, the credential is read from stdin and the metadata and payload are written to stdout.  When the metadata and payload are written to the same stream, they are separated by a blank line.
 
 ### Options ###
-  
+
 * **-h, --help**  
   Display a summary of the command-line options.
-  
+
 * **-L, --license**  
   Display license information.
 
 * **-V, --version**  
   Display version information.
-  
+
 * **-i, --input** *file*  
   Input the credential from the specified file.
 
@@ -42,10 +42,10 @@ By default, the credential is read from stdin and the metadata and payload are w
   Display a list of metadata keys.
 
 * **-N, --numeric**  
-Display metadata values numerically.  This omits conversions from IP addresses to hostnames, seconds to date and time strings, UIDs to user names, GIDs to group names, and cipher/mac/zip type lookups.  _[Added in 0.5.14]_
+  Display metadata values numerically.  This omits conversions from IP addresses to hostnames, seconds to date and time strings, UIDs to user names, GIDs to group names, and cipher/mac/zip type lookups.  _[Added in 0.5.14]_
 
 * **-S, --socket** *path*  
-  Specify the local domain socket for connecting with **[munged](Man-8-munged)**. 
+  Specify the local domain socket for connecting with **[munged](Man-8-munged)**.
 
 ### Metadata Keys ###
 
@@ -59,7 +59,7 @@ The following metadata keys are supported.
 
 * **ENCODE_TIME**  
   The time at which the credential was encoded (according to the local clock of the host that encoded it).
-  
+
 * **DECODE_TIME**  
   The time at which the credential was decoded (according to the local clock of the host that decoded it).
 

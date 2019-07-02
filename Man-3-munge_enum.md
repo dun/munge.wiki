@@ -15,9 +15,9 @@ munge\_enum\_is\_valid, munge\_enum\_int\_to\_str, munge\_enum\_str\_to\_int -- 
 
   cc `pkg-config --cflags --libs munge` -o foo foo.c
 ```
-  
+
 ### Description ###
-  
+
 The **munge_enum_is_valid()** function checks if the given value *val* is a valid MUNGE enumeration of the specified type *type* in the software configuration as currently compiled.  Some enumerations correspond to options that can only be enabled at compile-time.
 
 The **munge_enum_int_to_str()** function converts the MUNGE enumeration *val* of the specified type _type_ into a text string.
@@ -57,19 +57,19 @@ The following example program illustrates how a list of available cipher types c
   #include <stdio.h>                      /* for printf() */
   #include <stdlib.h>                     /* for exit() */
   #include <munge.h>
-  
+
   int
   main (int argc, char *argv[])
   {
       int           i;
       const char   *p;
       munge_enum_t  t = MUNGE_ENUM_CIPHER;
-  
+
       for (i = 0; (p = munge_enum_int_to_str (t, i)) != NULL; i++) {
           if (munge_enum_is_valid (t, i)) {
               printf ("%2d = %s\n", i, p);
           }
       }
-      exit (0); 
+      exit (0);
   }
 ```

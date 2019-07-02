@@ -42,7 +42,7 @@ By default, payload input is read from stdin and the credential is written to st
   Display a list of supported cipher types.
 
 * **-m, --mac** *string*  
-  Specify the MAC type, either by name or number. 
+  Specify the MAC type, either by name or number.
 
 * **-M, --list-macs**  
   Display a list of supported MAC types.
@@ -55,10 +55,10 @@ By default, payload input is read from stdin and the credential is written to st
 
 * **-u, --restrict-uid** *uid*  
   Specify the user name or UID allowed to decode the credential.  This will be matched against the effective user ID of the process requesting the credential decode.
-  
+
 * **-U, --uid** *uid*  
   Specify the user name or UID under which to request the credential.  This requires root privileges or the `CAP_SETUID` capability.
-  
+
 * **-g, --restrict-gid** *gid*  
   Specify the group name or GID allowed to decode the credential.  This will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
 

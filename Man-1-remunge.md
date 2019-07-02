@@ -46,7 +46,7 @@ By default, credentials are encoded for one second using a single thread.
 
 * **-e, --encode**  
   Encode (but do not decode) each credential.  By bypassing the decode operation, the credential is not stored in the replay cache.
-  
+
 * **-d, --decode**  
   Encode and decode each credential.
 
@@ -57,11 +57,11 @@ By default, credentials are encoded for one second using a single thread.
   Specify the user name or UID allowed to decode the credential.  This will be matched against the effective user ID of the process requesting the credential decode.
 
 * **-g, --restrict-gid** *gid*  
-  Specify the group name or GID allowed to decode the credential.  This will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member. 
+  Specify the group name or GID allowed to decode the credential.  This will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
 
 * **-t, --ttl** *integer*  
   Specify the time-to-live (in seconds).  This controls how long the credential is valid once it has been encoded.  A value of 0 selects the default TTL.  A value of -1 selects the maximum allowed TTL.
-  
+
 * **-S, --socket** *path*  
   Specify the local domain socket for connecting with **[munged](Man-8-munged)**.
 
