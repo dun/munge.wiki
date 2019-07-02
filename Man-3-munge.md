@@ -1,6 +1,6 @@
 ### Name ###
 
-munge_encode, munge_decode, munge_strerror -- MUNGE core functions
+munge\_encode, munge\_decode, munge\_strerror -- MUNGE core functions
 
 ### Synopsis ###
 

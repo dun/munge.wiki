@@ -1,6 +1,6 @@
 ### Name ###
 
-munge_enum_is_valid, munge_enum_int_to_str, munge_enum_str_to_int -- MUNGE enumeration functions
+munge\_enum\_is\_valid, munge\_enum\_int\_to\_str, munge\_enum\_str\_to\_int -- MUNGE enumeration functions
 
 ### Synopsis ###
 

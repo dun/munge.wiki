@@ -1,6 +1,6 @@
 ### Name ###
 
-munge_ctx_create, munge_ctx_copy, munge_ctx_destroy, munge_ctx_strerror, munge_ctx_get, munge_ctx_set -- MUNGE context functions
+munge\_ctx\_create, munge\_ctx\_copy, munge\_ctx\_destroy, munge\_ctx\_strerror, munge\_ctx\_get, munge\_ctx\_set -- MUNGE context functions
 
 ### Synopsis ###
 
