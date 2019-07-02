@@ -49,19 +49,19 @@ The **munge_ctx_get()** and **munge_ctx_set()** functions return **EMUNGE_SUCCES
 The following context options can be queried via **munge_ctx_get()** or specified via **munge_ctx_set()**.  The type following each enumeration is the variable type used for the subsequent argument in **munge_ctx_set()**, or the variable type of a pointer used for the subsequent argument in **munge_ctx_get()**.
 
 * **MUNGE_OPT_CIPHER_TYPE**, *int*  
-  Get or set the cipher type (cf., [Cipher Types](#cipher-types)).
+  Get or set the cipher type (see [Cipher Types](#cipher-types)).
 
 * **MUNGE_OPT_MAC_TYPE**, *int*  
-  Get or set the MAC type (cf., [MAC Types](#mac-types)).
+  Get or set the MAC type (see [MAC Types](#mac-types)).
 
 * **MUNGE_OPT_ZIP_TYPE**, *int*  
-  Get or set the compression type (cf., [Compression Types](#compression-types)).
+  Get or set the compression type (see [Compression Types](#compression-types)).
 
 * **MUNGE_OPT_REALM**, _char *_  
   Get or set the security realm, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.  *Not currently supported.*
 
 * **MUNGE_OPT_TTL**, *int*  
-  Get or set the time-to-live (in seconds) (cf., [TTL Types](#ttl-types)).  This value controls how long the credential is valid once it has been encoded.
+  Get or set the time-to-live (in seconds) (see [TTL Types](#ttl-types)).  This value controls how long the credential is valid once it has been encoded.
 
 * **MUNGE_OPT_ADDR4**, *struct in_addr*  
   Get the IPv4 address of the host where the credential was encoded.  This option cannot be explicitly set.
@@ -76,10 +76,10 @@ The following context options can be queried via **munge_ctx_get()** or specifie
   Get or set the local domain socket for connecting with **[munged](Man-8-munged)**, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.
 
 * **MUNGE_OPT_UID_RESTRICTION**, *uid_t*  
-  Get or set the UID allowed to decode the credential (cf., [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective user ID of the process requesting the credential decode.
+  Get or set the UID allowed to decode the credential (see [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective user ID of the process requesting the credential decode.
 
 * **MUNGE_OPT_GID_RESTRICTION**, *gid_t*  
-  Get or set the GID allowed to decode the credential (cf., [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
+  Get or set the GID allowed to decode the credential (see [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
 
 ### Cipher Types ###
 
