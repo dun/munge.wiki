@@ -8,5 +8,5 @@ Additionally for the MUNGE library (libmunge), you can redistribute it and/or mo
 
 MUNGE is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License and GNU Lesser General Public License for more details.
 
-![GPLv3 Logo](https://www.gnu.org/graphics/gplv3-127x51.png)
-![LGPLv3 Logo](https://www.gnu.org/graphics/lgplv3-147x51.png)
+[![GPLv3 Logo](https://www.gnu.org/graphics/gplv3-127x51.png)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![LGPLv3 Logo](https://www.gnu.org/graphics/lgplv3-147x51.png)](https://www.gnu.org/licenses/lgpl-3.0.html)
