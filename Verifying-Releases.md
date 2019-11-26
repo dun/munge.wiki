@@ -13,7 +13,6 @@ gpg: requesting key from 'https://github.com/dun.gpg'
 gpg: key 3B7ECB2B30DE0871: public key "Chris Dunlap <chris.m.dunlap@gmail.com>" imported
 gpg: Total number processed: 1
 gpg:               imported: 1
-
 ```
 
 To validate the authenticity of the key, check that it has a matching fingerprint.  It should match the key fingerprint listed below:
