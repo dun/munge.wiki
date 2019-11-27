@@ -1,4 +1,4 @@
-Releases are signed with a GPG key.  This key can be imported from the top-level [KEYS](../blob/master/KEYS) file:
+Releases are signed with a [GPG](https://wikipedia.org/wiki/GNU_Privacy_Guard) key.  This key can be imported from the top-level [KEYS](../blob/master/KEYS) file:
 ```
 $ gpg --import KEYS
 gpg: key 3B7ECB2B30DE0871: public key "Chris Dunlap <chris.m.dunlap@gmail.com>" imported
