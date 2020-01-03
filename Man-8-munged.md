@@ -8,7 +8,9 @@ munged -- MUNGE daemon
 
 ### Description ###
 
-The **munged** daemon is responsible for authenticating local MUNGE clients and servicing their credential encode & decode requests.  All **munged** daemons within a security realm share a secret key.  This key is used to protect the contents of a credential.
+The **munged** daemon is responsible for authenticating local MUNGE clients and servicing their credential encode & decode requests.
+
+All **munged** daemons within a security realm share a common key.  All hosts within this realm are expected to have common users/UIDs and groups/GIDs.  The key is used to cryptographically protect the credentials; it is created with the **mungekey** command.
 
 When a credential is created, **munged** embeds metadata within it including the effective UID and GID of the requesting client (as determined by **munged**) and the current time (as determined by the local clock).  It then compresses the data, computes a message authentication code, encrypts the data, and base64-encodes the result before returning the credential to the client.
 
@@ -72,7 +74,6 @@ When a credential is validated, **munged** first checks the message authenticati
 
 * **--origin** *address*  
   Specify the origin address that will be encoded into credential metadata.  This can be a hostname or IPv4 address; it can also be the name of a local network interface, in which case the first IPv4 address found assigned to that interface will be used.  The default value is the IPv4 address of the hostname returned by `gethostname()`.  Failure to lookup the address will result in an error; if overridden, the origin will be set to the null address.  _[Added in 0.5.14]_
-
 
 * **--pid-file** *path*  
   Specify an alternate pathname for storing the Process ID of the daemon.  _[Added in 0.5.12]_
