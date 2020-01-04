@@ -101,7 +101,7 @@ Credentials can be encrypted using the secret key shared by all **[munged](Man-8
   Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it here with a 128-bit key in CBC mode.
 
 * **MUNGE_CIPHER_AES256**  
-  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it here with a 256-bit key in CBC mode.  Currently, **MUNGE_CIPHER_AES256** requires the use of **MUNGE_MAC_SHA256**.
+  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it here with a 256-bit key in CBC mode.  Currently, **MUNGE_CIPHER_AES256** requires the use of **MUNGE_MAC_SHA256**.  _[Added in 0.5.5]_
 
 ### MAC Types ###
 
@@ -120,10 +120,10 @@ The message authentication code (MAC) is a required component of the credential;
   Specify the [RIPEMD-160](https://wikipedia.org/wiki/RIPEMD) (RACE Integrity Primitives Evaluation Message Digest) algorithm designed in Europe by Hans Dobbertin, Antoon Bosselaers, and Bart Preneel, and published in 1996.  This algorithm has a 160-bit message digest.  It is somewhat less popular than SHA-1 and correspondingly less well studied.  While slower than SHA-1, it is believed to have a slightly better security margin.
 
 * **MUNGE_MAC_SHA256**  
-  Specify the [SHA-256](https://wikipedia.org/wiki/SHA-2) algorithm designed by the National Security Agency and published in 2002; this is one of the SHA-2 variants in the Secure Hash Algorithm family.  This algorithm has a 256-bit message digest.  In 2006, NIST began encouraging the use of the SHA-2 family of hash functions for all new applications and protocols.
+  Specify the [SHA-256](https://wikipedia.org/wiki/SHA-2) algorithm designed by the National Security Agency and published in 2002; this is one of the SHA-2 variants in the Secure Hash Algorithm family.  This algorithm has a 256-bit message digest.  In 2006, NIST began encouraging the use of the SHA-2 family of hash functions for all new applications and protocols.  _[Added in 0.5.5]_
 
 * **MUNGE_MAC_SHA512**  
-  Specify the [SHA-512](https://wikipedia.org/wiki/SHA-2) algorithm designed by the National Security Agency and published in 2002; this is one of the SHA-2 variants in the Secure Hash Algorithm family.  This algorithm has a 512-bit message digest.  In 2006, NIST began encouraging the use of the SHA-2 family of hash functions for all new applications and protocols.
+  Specify the [SHA-512](https://wikipedia.org/wiki/SHA-2) algorithm designed by the National Security Agency and published in 2002; this is one of the SHA-2 variants in the Secure Hash Algorithm family.  This algorithm has a 512-bit message digest.  In 2006, NIST began encouraging the use of the SHA-2 family of hash functions for all new applications and protocols.  _[Added in 0.5.9]_
 
 ### Compression Types ###
 
