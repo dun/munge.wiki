@@ -6,7 +6,7 @@ gpg: Total number processed: 1
 gpg:               imported: 1
 ```
 
-Alternatively, this key can be fetched via URI:
+Alternatively, this key can be fetched via [URI](https://github.com/dun.gpg):
 ```
 $ gpg --fetch-keys https://github.com/dun.gpg
 gpg: requesting key from 'https://github.com/dun.gpg'
