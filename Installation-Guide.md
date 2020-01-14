@@ -1,3 +1,5 @@
+## This page is out-of-date.  See [QUICKSTART](../blob/master/QUICKSTART) for more recent info until it gets updated.
+
 ### Installing the Software ###
 
 MUNGE requires either the [Libgcrypt](https://directory.fsf.org/security/libgcrypt.html) or [OpenSSL](https://www.openssl.org/) cryptographic library.  Libgcrypt is licensed under the LGPL, whereas OpenSSL is licensed under dual original-BSD-style licenses.  On some systems, the OpenSSL license is [incompatible](https://people.gnome.org/~markmc/openssl-and-the-gpl.html) with the GPL license used by MUNGE.  While Libgcrypt offers a more compatible license, OpenSSL typically offers better performance.  The selection of the cryptographic library can be specified at build time with the configure script's `--with-crypto-lib` option.
