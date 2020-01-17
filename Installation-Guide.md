@@ -63,14 +63,14 @@ RPMs for recent CentOS/Fedora can be built directly from the tarball.  As of 0.5
 ```
 
 GPG verification can be disabled by specifying `--without verify` to `rpmbuild`; this removes the need for the public key and detached signature:
-``` 
+```
   $ rpmbuild -tb --without verify munge-0.5.14.tar.xz
 ```
 
 Three or more binary RPMs will be generated: *munge*, *munge-devel*, *munge-libs*, and potentially a *debugsource* and a couple *debuginfo* RPMs.  The *munge* RPM contains the munged daemon, mungekey utility, and client executables.  The *munge-devel* RPM contains a header file for developing applications using MUNGE.  The *munge-libs* RPM contains a shared library for running applications that use MUNGE.
- 
+
 The binary RPMs can be installed with `rpm`:
-``` 
+```
   $ sudo rpm -ivh munge-0.5.14-1.x86_64.rpm \
     munge-devel-0.5.14-1.x86_64.rpm munge-libs-0.5.14-1.x86_64.rpm
 ```
@@ -191,7 +191,6 @@ The following steps can be performed to verify that the software is properly ins
 ```
 
 * Encode and decode a credential. This is similar to the test above, but also tests that the credential has been properly encoded and successfully decoded.  It also shows the metadata that has been encoded into the credential.
- 
 ```
   $ munge -n | unmunge
 ```
