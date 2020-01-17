@@ -226,7 +226,7 @@ The munged daemon logs descriptive error messages when possible.  If munged fail
   $ sudo journalctl -xe | grep munged
 ```
 
-* For systemd, limit journal output to services run by the munge user:
+* For systemd, limit journal output to services run by the *munge* user:
 ```
   $ sudo journalctl _UID=$(id -u munge)
 ```
