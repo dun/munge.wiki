@@ -28,4 +28,4 @@ MUNGE supports the following methods for authenticating the UID and GID of a cli
 * **AUTH\_METHOD\_RECVFD\_MKNOD**  
   *(AIX)*  
 
-  The server creates a unique STREAMS-based pipe via `mknod()` and sends a request to the client for it to pass an open file descriptor back across this pipe.  The client creates a unique file and sends the open descriptor using the `I_SENDFD` `ioctl()`, whereby the server receives it using the `I_RECVFD` `ioctl()`.  The identity of the client is then obtained from the `strrecvfd` struct used to receive the file descriptor.  The server requires root privileges in order to create this pipe.
+  The server creates a unique STREAMS-based pipe via `mknod()` and sends a request to the client for it to pass an open file descriptor back across this pipe.  The client creates a unique file and sends the open descriptor using the `I_SENDFD` `ioctl()`, whereby the server receives it using the `I_RECVFD` `ioctl()`.  The identity of the client is then obtained from the `strrecvfd` struct used to receive the file descriptor.  The server **requires root privileges** in order to create this pipe.
