@@ -1,8 +1,16 @@
 ## Software dependencies ##
 
-MUNGE requires either the [Libgcrypt](https://directory.fsf.org/security/libgcrypt.html) or [OpenSSL](https://www.openssl.org/) cryptographic library.  Libgcrypt is licensed under the LGPL, whereas OpenSSL is licensed under dual original-BSD-style licenses.  On some systems, the OpenSSL license is [incompatible](https://people.gnome.org/~markmc/openssl-and-the-gpl.html) with the GPL license used by MUNGE.  While Libgcrypt offers a more compatible license, OpenSSL typically offers better performance.  The performance (in terms of credentials per second) can be measured with the [remunge](Man-1-remunge) executable.  The selection of the cryptographic library can be overridden with the configure `--with-crypto-lib` option.
+* [Libgcrypt](https://www.gnupg.org/software/libgcrypt/index.html) or [OpenSSL](https://www.openssl.org/)  
+Either the Libgcrypt or OpenSSL cryptographic library is required.  Libgcrypt is distributed under [LGPLv2.1+](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.en.html).  OpenSSL [switched](https://www.openssl.org/source/license.html) to the [ASLv2](https://www.openssl.org/source/apache-license-2.0.txt) license for the 3.0.0 release, but all prior releases are covered by the [dual OpenSSL and SSLeay license](https://www.openssl.org/source/license-openssl-ssleay.txt) which, on some distributions, is [incompatible](https://people.gnome.org/~markmc/openssl-and-the-gpl.html) with the [GPL](License-Info) license used by MUNGE.  While Libgcrypt offers a more compatible license, OpenSSL may offer better performance (which can be measured with the [remunge](Man-1-remunge) executable).
 
-MUNGE includes [bzip2](http://www.bzip.org/) and [zlib](http://www.zlib.net/) compression support if these libraries are found when the software is built.
+* [bzip2](http://www.bzip.org/)  
+Support for bzip2 compression will be included if the library is found when the software is built.
+
+* [zlib](http://www.zlib.net/)  
+Support for zlib compression will be included if the library is found when the software is built.
+
+* [pkgconf](http://pkgconf.org/) or [pkg-config](https://www.freedesktop.org/wiki/Software/pkg-config/)  
+A .pc file will be installed if a suitable directory is found or specified when the software is built.
 
 ## Building the latest release ##
 
@@ -50,7 +58,7 @@ installation directory for systemd/sysvinit config files
 installation directory for systemd service unit files
 
 * `--with-sysvinitddir=DIR` / `--without-sysvinitddir`  
-installation directory for SysV init scripts
+installation directory for SysV-style init scripts
 
 #### Installing from rpm on CentOS/Fedora ####
 
@@ -92,7 +100,7 @@ The top-level `munge.spec` requires systemd, but RPMs for CentOS 6 using a SysV-
 
 ## Securing the installation ##
 
-On most platforms, the munged daemon does not require root privileges.  If possible, it should be run as a non-privileged user.
+The munged daemon does not generally require root privileges (see the supported [authentication methods](Auth-Methods] for details).  If possible, munged should be run as a dedicated non-privileged user in accordance with the [principle of least privilege](https://wikipedia.org/wiki/Principle_of_least_privilege).
 
 The munged daemon uses the following system directories (note that directories of the form *${somedir}* refer to the configure script's installation directories and must be substituted accordingly):
 
@@ -114,7 +122,7 @@ These directories must be owned by the same user as the running daemon process. 
 
 #### Creating a key ####
 
-All munged daemons within a security realm share a common key.  Since authentication is based on UID and GID, all hosts within this realm are expected to have consistent user/UID and group/GID mappings.  Credentials are valid only within a security realm.
+All munged daemons within a security realm share a common key.  This key is used to cryptographically protect the credential.  Consequently, credentials are only valid within a given security realm.
 
 The [mungekey](Man-8-mungekey) executable is the key management utility for MUNGE.  To ensure the key file maintains the correct ownership and permissions, it should be run by the same user ID that will run the munged daemon process.  For example, to create a key:
 ```
@@ -177,7 +185,7 @@ Or stop the daemon by sending a `SIGTERM` to the munged process:
   $ sudo -u munge kill `cat ${runstatedir}/munge/munged.pid`
 ```
 
-Do not stop the daemon by sending it a `SIGKILL` (i.e., `kill -9`).  That prevents the daemon from cleaning up -- updating its seed file, removing its pid file, removing its socket, etc.
+Do not stop the daemon by sending a `SIGKILL` (i.e., `kill -9`).  That prevents the daemon from cleaning up -- updating its seed file, removing its pid file, removing its socket, etc.
 
 ## Troubleshooting ##
 
@@ -190,19 +198,19 @@ The following steps can be performed to verify that the software is properly ins
   $ munge -n
 ```
 
-* Encode and decode a credential. This is similar to the test above, but also tests that the credential has been properly encoded and successfully decoded.  It also shows the metadata that has been encoded into the credential.
+* Encode and decode a credential. This is similar to the test above, but also tests that the credential has been properly encoded and successfully decoded.  Additionally, it shows the metadata that has been encoded into the credential.
 ```
   $ munge -n | unmunge
 ```
 
-* Remotely decode a locally-encoded credential.  This tests if local and remote munged daemons are running with the same key, if the two versions are compatible, and if the local defaults used to encode the credential can be decoded by the remote daemon.
+* Remotely decode a locally-encoded credential.  This tests if local and remote munged daemons are running with the same key, if the two versions are compatible, if the local defaults for encoding the credential can be decoded by the remote daemon, and if the clocks between both hosts are within the specified interval.
 ```
-  $ munge -n | ssh somehost unmunge
+  $ munge -n -t 10 | ssh somehost unmunge
 ```
 
-* Locally decode a remotely-encoded credential.  This tests if local and remote munged daemons are running with the same key, if the two versions are compatible, and if the remote defaults used to encode the credential can be decoded by the local daemon.
+* Locally decode a remotely-encoded credential.  This tests if local and remote munged daemons are running with the same key, if the two versions are compatible, if the remote defaults for encoding the credential can be decoded by the local daemon, and if the clocks between both hosts are within the specified interval.
 ```
-  $ ssh somehost munge -n | unmunge
+  $ ssh somehost munge -n -t 10 | unmunge
 ```
 
 #### Check the default locations ####
@@ -250,11 +258,26 @@ Some error conditions can be overridden by "forcing" the daemon.  Use the munged
 
 #### Common errors ####
 
-* Error: Failed to access "/run/munge/munge.socket.2": No such file or directory  
-The munged daemon is likely not running.  Try starting the daemon.  If it fails to start, check the logs for an error message.
+* `munge: Error: Failed to access "/run/munge/munge.socket.2": No such file or directory`  
+The client was unable to connect to the munged daemon listening on the socket */run/munge/munge.socket.2*.  The daemon is likely not running.  Try starting it.  If it fails to start, check the log for an error message.
 
-* Error: Found pid 1234 bound to socket "/run/munge/munge.socket.2"  
-The munged daemon (pid 1234) is already running.
+* `unmunge: Error: Invalid credential`  
+The munged daemon that tried to decode the credential is likely using a different key than the daemon that encoded the credential.  First check the key files for both daemons.  If they match, try restarting both daemons; since the key file is read when the daemon starts, a running daemon could be using a key that differs from the current contents of its key file.
+
+* `unmunge: Error: Expired credential`  
+The current time (according to the munged daemon decoding the credential) exceeds the creation time of the credential (according to the munged daemon that encoded it) plus its time-to-live value.  Either the clocks are out of sync, or too much time has passed since the credential was created.
+
+* `unmunge: Error: Rewound credential`  
+The current time (according to the munged daemon decoding the credential) precedes the creation time of the credential (according to the munged daemon that encoded it).  Either the clocks are out of sync, or you've opened a rift in the space-time continuum.
+
+* `unmunge: Error: Replayed credential`  
+The credential has previously been decoded by this particular munged daemon.
+
+* `unmunge: Error: Unauthorized credential`  
+Either the UID of the client decoding the credential does not match the UID restriction with which the credential was encoded, or the GID of the client decoding the credential (or one of its supplementary group GIDs) does not match the GID restriction with which the credential was encoded.
+
+* `munged: Error: Found pid 1234 bound to socket "/run/munge/munge.socket.2"`  
+A munged daemon (pid 1234) is already listening on the socket */run/munge/munge.socket.2*.  The munged daemon creates the socket when it starts, and removes it when it terminates.  While multiple munged daemons can run on the same host concurrently, each daemon must use a different socket.
 
 ## Using MUNGE ##
 
