@@ -100,7 +100,7 @@ The top-level `munge.spec` requires systemd, but RPMs for CentOS 6 using a SysV-
 
 ## Securing the installation ##
 
-The munged daemon does not generally require root privileges (see the supported [authentication methods](Auth-Methods] for details).  If possible, munged should be run as a dedicated non-privileged user in accordance with the [principle of least privilege](https://wikipedia.org/wiki/Principle_of_least_privilege).
+The munged daemon does not generally require root privileges (see the supported [authentication methods](Auth-Methods) for details).  If possible, munged should be run as a dedicated non-privileged user in accordance with the [principle of least privilege](https://wikipedia.org/wiki/Principle_of_least_privilege).
 
 The munged daemon uses the following system directories (note that directories of the form *${somedir}* refer to the configure script's installation directories and must be substituted accordingly):
 
