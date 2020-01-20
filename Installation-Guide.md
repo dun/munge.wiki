@@ -193,7 +193,7 @@ Do not stop the daemon by sending a `SIGKILL` (i.e., `kill -9`).  That prevents 
 
 The following steps can be performed to verify that the software is properly installed and working:
 
-* Encode a credential.  This tests if the *munge* executable and *libmunge* library can be found, if *munged* is running, and if the client (*munge*/*libmunge*) can communicate with the server (*munged*):
+* Encode a credential.  This tests if the *munge* executable and *libmunge* library can be found, if *munged* is running, and if the client (*munge* / *libmunge*) can communicate with the server (*munged*):
 ```
   $ munge -n
 ```
