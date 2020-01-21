@@ -75,6 +75,11 @@ GPG verification can be disabled by specifying `--without verify` to `rpmbuild`;
   $ rpmbuild -tb --without verify munge-0.5.14.tar.xz
 ```
 
+The test suite can be run by specifying `--with check` to `rpmbuild`:
+```
+  $ rpmbuild -tb --with check munge-0.5.14.tar.xz
+```
+
 Three or more binary RPMs will be generated: *munge*, *munge-devel*, *munge-libs*, and potentially a *debugsource* and a couple *debuginfo* RPMs.  The *munge* RPM contains the munged daemon, mungekey utility, and client executables.  The *munge-devel* RPM contains a header file for developing applications using MUNGE.  The *munge-libs* RPM contains a shared library for running applications that use MUNGE.
 
 The binary RPMs can be installed with `rpm`:
@@ -91,8 +96,9 @@ The top-level `munge.spec` requires systemd, but RPMs for CentOS 6 using a SysV-
 
   $ rpmbuild -bb -D "%_topdir ${HOME}/rpmbuild" -D "%_sourcedir `pwd`" \
     munge-0.5.14/extra/munge.spec-centos.6
-
 ```
+
+This specfile does not support GPG verification of the source.
 
 ## Installing pre-built packages ##
 
@@ -124,7 +130,7 @@ These directories must be owned by the same user as the running daemon process. 
 
 All munged daemons within a security realm share a common key.  This key is used to cryptographically protect the credential.  Consequently, credentials are only valid within a given security realm.
 
-The [mungekey](Man-8-mungekey) executable is the key management utility for MUNGE.  To ensure the key file maintains the correct ownership and permissions, it should be run by the same user ID that will run the munged daemon process.  For example, to create a key:
+The [mungekey](Man-8-mungekey) executable is the key management utility.  To ensure the key file maintains the correct ownership and permissions, it should be run by the same user ID that will run the munged daemon process.  For example, to create a key:
 ```
   $ sudo -u munge ${sbindir}/mungekey --verbose
 ```
@@ -215,7 +221,7 @@ The following steps can be performed to verify that the software is properly ins
 
 #### Check the default locations ####
 
-The default locations for the socket, key file, log file, pid file, and PRNG seed file are configured at build time.  These defaults can be found in the munged `--help` output; look for the values between square brackets:
+The default locations for the socket, key file, log file, pid file, and seed file are configured at build time.  These defaults can be found in the munged `--help` output; look for the values between square brackets:
 ```
   $ ${sbindir}/munged --help
 ```
