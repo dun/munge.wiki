@@ -282,6 +282,9 @@ The credential has previously been decoded by this particular munged daemon.
 * `unmunge: Error: Unauthorized credential`  
 Either the UID of the client decoding the credential does not match the UID restriction with which the credential was encoded, or the GID of the client decoding the credential (or one of its supplementary group GIDs) does not match the GID restriction with which the credential was encoded.
 
+* `munged: Error: Failed to check keyfile "/etc/munge/munge.key": No such file or directory`  
+A key has not been created.  See [mungekey](Man-8-mungekey).  Note that this file will need to be securely propagated to all hosts within the security realm.
+
 * `munged: Error: Found pid 1234 bound to socket "/run/munge/munge.socket.2"`  
 A munged daemon (pid 1234) is already listening on the socket */run/munge/munge.socket.2*.  The munged daemon creates the socket when it starts, and removes it when it terminates.  While multiple munged daemons can run on the same host concurrently, each daemon must use a different socket.
 
