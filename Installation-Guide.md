@@ -98,7 +98,7 @@ The top-level `munge.spec` requires systemd, but RPMs for CentOS 6 using a SysV-
     munge-0.5.14/extra/munge.spec-centos.6
 ```
 
-This specfile does not support GPG verification of the source.
+This specfile does not support GPG verification of the source, but does support running the test suite by specifying `--with check`.
 
 ## Installing pre-built packages ##
 
