@@ -54,16 +54,16 @@ By default, payload input is read from stdin and the credential is written to st
   Display a list of supported compression types.
 
 * **-u, --restrict-uid** *uid*  
-  Specify the user name or UID allowed to decode the credential.  This will be matched against the effective user ID of the process requesting the credential decode.  _[Added in 0.5.11]_
+  Specify the user name or UID allowed to decode the credential.  This will be matched against the effective user ID of the process requesting the credential decode.
 
 * **-U, --uid** *uid*  
-  Specify the user name or UID under which to request the credential.  This requires root privileges or the `CAP_SETUID` capability.
+  Specify the user name or UID under which to request the credential.  This requires root privileges or the `CAP_SETUID` capability.  _[Added in 0.5.11]_
 
 * **-g, --restrict-gid** *gid*  
-  Specify the group name or GID allowed to decode the credential.  This will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.  _[Added in 0.5.11]_
+  Specify the group name or GID allowed to decode the credential.  This will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
 
 * **-G, --gid** *gid*  
-  Specify the group name or GID under which to request the credential.  This requires root privileges or the `CAP_SETGID` capability.
+  Specify the group name or GID under which to request the credential.  This requires root privileges or the `CAP_SETGID` capability.  _[Added in 0.5.11]_
 
 * **-t, --ttl** *integer*  
   Specify the time-to-live (in seconds).  This controls how long the credential is valid once it has been encoded.  A value of 0 selects the default TTL.  A value of -1 selects the maximum allowed TTL.  Note that **[munged](Man-8-munged)** can impose a maximum allowable TTL for all credentials which may be smaller than this value.
