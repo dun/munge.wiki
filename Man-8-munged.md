@@ -34,7 +34,7 @@ When a credential is validated, **munged** first checks the message authenticati
   Run the daemon in the foreground.
 
 * **-M, --mlockall**  
-  Lock all current and future pages in the virtual memory address space.  Access to locked pages will never be delayed by a page fault.  This can improve performance and help the daemon remain responsive when the system is under heavy memory pressure.  This typically requires root privileges or the `CAP_IPC_LOCK` capability.
+  Lock all current and future pages in the virtual memory address space.  Access to locked pages will never be delayed by a page fault.  This can improve performance and help the daemon remain responsive when the system is under heavy memory pressure.  This typically requires root privileges or the `CAP_IPC_LOCK` capability.  _[Added in 0.5.11]_
 
 * **-s, --stop**  
   Stop the daemon bound to the socket and wait for it to shut down.  Use with the **--socket** option to target a daemon bound to a non-default socket location.  This option exits with a zero status if the specified daemon was successfully stopped, or a non-zero status otherwise.  _[Added in 0.5.14]_
@@ -55,10 +55,10 @@ When a credential is validated, **munged** first checks the message authenticati
   Disable recurring timers in order to reduce some noise while benchmarking.  This affects the PRNG entropy pool, supplementary group mapping, and credential replay hash.  Do not enable this option when running in production.
 
 * **--group-check-mtime** *boolean*  
-  Specify whether the modification time of */etc/group* should be checked before updating the supplementary group membership mapping.  If this value is non-zero, the check will be enabled and the mapping will not be updated unless the file has been modified since the last update.
+  Specify whether the modification time of */etc/group* should be checked before updating the supplementary group membership mapping.  If this value is non-zero, the check will be enabled and the mapping will not be updated unless the file has been modified since the last update.  _[Added in 0.5.7]_
 
 * **--group-update-time** *integer*  
-  Specify the number of seconds between updates to the supplementary group membership mapping; this mapping is used when restricting credentials by GID.  A value of 0 causes it to be computed initially but never updated (unless triggered by a **SIGHUP**).  A value of -1 causes it to be disabled.
+  Specify the number of seconds between updates to the supplementary group membership mapping; this mapping is used when restricting credentials by GID.  A value of 0 causes it to be computed initially but never updated (unless triggered by a **SIGHUP**).  A value of -1 causes it to be disabled.  _[Added in 0.5.7]_
 
 * **--key-file** *path*  
   Specify an alternate pathname to the key file.
@@ -82,7 +82,7 @@ When a credential is validated, **munged** first checks the message authenticati
   Specify an alternate pathname to the PRNG seed file.  _[Added in 0.5.13]_
 
 * **--syslog**  
-  Redirect log messages to syslog when the daemon is running in the background.
+  Redirect log messages to syslog when the daemon is running in the background.  _[Added in 0.5.11]_
 
 * **--trusted-group** *group*  
   Specify the group name or GID of the "trusted group".  This is used for permission checks on a directory hierarchy.  Directories with group write permissions are allowed if they are owned by the trusted group (or the sticky bit is set).  _[Added in 0.5.13]_
