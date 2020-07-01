@@ -30,7 +30,7 @@ The commands `./configure; make; make install` should configure, build, and inst
   && sudo make install
 ```
 
-The `make check` command is optional; it runs the test suite.
+The `make check` command is optional; it runs the [test suite](Test-Suite).
 
 The configure `--runstatedir` option is slated to appear in autoconf-2.70; however, it has been backported to Debian's [autoconf-2.69-9](https://tracker.debian.org/media/packages/a/autoconf/changelog-2.69-9).  The configure `--with-runstatedir` option can also be used to set this value in case the configure script was built by an earlier version of autoconf.
 

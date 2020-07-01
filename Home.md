@@ -4,4 +4,5 @@ MUNGE (*MUNGE Uid 'N' Gid Emporium*) is an authentication service for creating a
 * [Installation Guide](Installation-Guide)
 * [License Information](License-Info)
 * [Man Pages](Man-Pages)
+* [Test Suite](Test-Suite)
 * [Verifying Releases](Verifying-Releases)
