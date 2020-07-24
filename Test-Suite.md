@@ -5,13 +5,13 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 ## Running the tests
 
 * Run the tests by using the `check` target of the Makefile.  Specify options by appending shell variables to the `make` command.  
-`make check root=/tmp/munge-test verbose=t`
+`make check root=/tmp/munge-test-$$ verbose=t`
 
 * Run the tests by using the `prove` command.  See the `prove(1)` manpage or [Perl docs](https://perldoc.perl.org/prove.html) for details.  
 `prove t/*.t`
 
 * Run an individual test directly.  Specify options by prepending shell variables to the command, or appending [command-line options](https://github.com/chriscool/sharness#command-line-options).  
-`t/0010-basic.t --root=/tmp/munge-test --verbose`
+`t/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
 
 ## Variables of Note
 
@@ -41,6 +41,6 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 
 * If tests fail, try running the test suite with `verbose=t` and examining `t/test-suite.log` afterwards for more information.  Search for lines beginning with `FAIL:`.
 
-* If your current working directory (or one of its parent directories) has overly-permissive [permissions](Installation-Guide#securing-the-installation), you may see a multitude of errors noting various files and directories are _insecure_.  Try moving the trash directories to another filesystem such as `/tmp` (which should have its sticky-bit set) by running the test suite with `root=/tmp/munge-test`.
+* If your current working directory (or one of its parent directories) has overly-permissive [permissions](Installation-Guide#securing-the-installation), you may see a multitude of errors noting various files and directories are _insecure_.  Try moving the trash directories to another filesystem such as `/tmp` (which should have its sticky-bit set) by running the test suite with `root=/tmp/munge-test-$$`.
 
-* If your current working directory is inside an NFS mount, you may encounter race conditions with NFS locks; for example, `rm: cannot remove '/path/to/some/.nfs000000000123456789abcdef': Device or resource busy`.[*](../issues/77)  Try moving the trash directories to a non-NFS local filesystem by running the test suite with `root=/tmp/munge-test`.
+* If your current working directory is inside an NFS mount, you may encounter race conditions with NFS locks; for example, `rm: cannot remove '/path/to/some/.nfs000000000123456789abcdef': Device or resource busy`.[*](../issues/77)  Try moving the trash directories to a non-NFS local filesystem by running the test suite with `root=/tmp/munge-test-$$`.
