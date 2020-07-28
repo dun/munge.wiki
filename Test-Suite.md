@@ -21,7 +21,7 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 
 <!-- * `MUNGE_ROOT` is a MUNGE-specific sharness variable for specifying a root directory for the keyfile, logfile, pidfile, and seedfile (but not the socket, which defaults to `TMPDIR` since NFS can cause problems for its lockfile).  While similar to `root` (see below), this variable only affects the location of MUNGE-specific directories. -->
 
-* `root` is a sharness variable for specifying a directory to be prepended to the "trash" directories (for storing all temporary data during a test).  If this variable is _not_ specified, these directories are created in the current working directory.  They are removed after the test finishes unless a test fails or `debug=t` is specified.
+* `root` is a sharness variable for specifying a directory to be prepended to the "trash" directories.  A trash directory is created for each test script to store temporary data, and that directory becomes the `HOME` directory for the given test.  If this variable is _not_ specified, these directories are created in the current working directory.  Each directory is removed after its corresponding test script finishes unless a test fails or `debug=t` is specified.
 
 * `TEST_LONG` is a sharness variable for running tests marked as being "expensive".  If this variable is _not_ set, sharness tests requiring `sudo` (expensive in privilege) or `valgrind` (expensive in memory and time) will be skipped.  This is primarily intended for development.
 
