@@ -6,6 +6,7 @@ key format (v2)
   - replace use of SHA-1 with SHA-256 or SHA-512
   - update subkey distinguishers
   - update subkey derivation to use HKDF
+- investigate switching crypto to libsodium
 
 keyring format (v2)
 - define on-disk binary format
@@ -40,9 +41,13 @@ mungekey
   - link against `libmunge` for communicating with `munged` over socket
 
 munged
-- support reloading key while daemon is running
-  - revisit statically-initialized mutexes and condition variables
+- add configuration file
+- add mechanism to reload key while daemon is running
   - support efficient locking of key data structures to allow modification
+  - revisit worker thread code and resolution of concurrency issues
+  - revisit statically-initialized mutexes and condition variables
+    - will facilitate switch from deprecated `gettimeofday()` to `clock_gettime()`
+    - will facilitate supporting monotonic clocks
 - support receipt of `RELOAD_KEYRING` command to reload key
 - when loading key, add timer to disable key based on `valid-end` time
 - when encoding credential, create DEK packet for each active key
