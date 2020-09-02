@@ -23,6 +23,7 @@ credential format (v4)
 
 libmunge
 - add function to support sending `RELOAD_KEYRING` command
+- clean up namespace
 
 protocol
 - add `RELOAD_KEYRING` command
