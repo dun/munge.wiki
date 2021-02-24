@@ -13,7 +13,10 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 * Run an individual test directly.  Specify options by prepending shell variables to the command, or appending [command-line options](https://github.com/chriscool/sharness#command-line-options).  
 `t/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
 
-## Variables of Note
+* Package maintainers adding the test suite to their build will probably want to use a command like the following:  
+`make -j4 check root=/tmp/munge-test-$$ verbose=t VERBOSE=t`
+
+## Variables of note
 
 * `chain_lint` is a sharness variable for checking whether each test properly "&&-chains" all commands in order to ensure a failure of any command in the chain will cause the test to fail.  If `chain_lint=t`, sharness will perform this check in addition to running the tests.  This is primarily intended for development.
 
