@@ -13,8 +13,8 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 * Run an individual test directly.  Specify options by prepending shell variables to the command, or appending [command-line options](https://github.com/chriscool/sharness#command-line-options).  
 `t/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
 
-* Package maintainers adding the test suite to their build will probably want to use a command like the following:  
-`make -j4 check root=/tmp/munge-test-$$ verbose=t VERBOSE=t`
+* Package maintainers adding the test suite to their build will probably want to use a command similar to the following; note that `verbose` must be set to "t":  
+`make -j4 check root=/tmp/munge-test-$$ verbose=t VERBOSE=t`  
 
 ## Variables of note
 
