@@ -13,8 +13,24 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 * Run an individual test directly.  Specify options by prepending shell variables to the command, or appending [command-line options](https://github.com/chriscool/sharness#command-line-options).  
 `t/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
 
-* Package maintainers adding the test suite to their build will probably want to use a command similar to the following; note that `verbose` must be set to "t":  
-`make -j4 check root=/tmp/munge-test-$$ verbose=t VERBOSE=t`  
+## A note for package maintainers
+
+Package maintainers adding the test suite to their build will probably want to use a command similar to the following:  
+`make check root=/tmp/munge-test-$$ verbose=t VERBOSE=t`
+
+* Specifying the `-j` / `--jobs=` option to `make` will run the test suite faster but interleave its output.
+
+* Specifying `root` is commonly needed to overcome permission problems with the build environment.
+
+* Appending "$$" for shell pid expansion may need to be escaped (e.g., using "$$$$" in makefiles).
+
+* `verbose` is needed to capture stdout and stderr from the test commands.  It must be [set to "t"](../blob/dd8a096e526015128563b48bb5d0a6c39406ef8a/t/sharness.sh#L198).
+
+* `VERBOSE` is needed to display the output from failed tests.
+
+* `verbose` and `VERBOSE` are different variables that should both be specified.  They are essential for troubleshooting failures.
+
+* `TEST_LONG` is not recommended here.
 
 ## Variables of note
 
