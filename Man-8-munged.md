@@ -57,7 +57,7 @@ When a credential is validated, **munged** first checks the message authenticati
 * **--group-check-mtime** *boolean*  
   Specify whether the modification time of */etc/group* should be checked before updating the supplementary group membership mapping.  If this value is non-zero, the check will be enabled and the mapping will not be updated unless the file has been modified since the last update.  _[Added in 0.5.7]_
 
-* **--group-update-time** *integer*  
+* **--group-update-time** *seconds*  
   Specify the number of seconds between updates to the supplementary group membership mapping; this mapping is used when restricting credentials by GID.  A value of 0 causes it to be computed initially but never updated (unless triggered by a **SIGHUP**).  A value of -1 causes it to be disabled.  _[Added in 0.5.7]_
 
 * **--key-file** *path*  

@@ -23,16 +23,16 @@ By default, the credential is read from stdin and the metadata and payload are w
 * **-V, --version**  
   Display version information.
 
-* **-i, --input** *file*  
+* **-i, --input** *path*  
   Input the credential from the specified file.
 
 * **-n, --no-output**  
   Discard all output, both metadata and payload.
 
-* **-m, --metadata** *file*  
+* **-m, --metadata** *path*  
   Output metadata to the specified file.
 
-* **-o, --output** *file*  
+* **-o, --output** *path*  
   Output the payload to the specified file.
 
 * **-k, --keys** *string*  
@@ -45,7 +45,7 @@ By default, the credential is read from stdin and the metadata and payload are w
   Display metadata values numerically.  This omits conversions from IP addresses to hostnames, seconds to date and time strings, UIDs to user names, GIDs to group names, and cipher/mac/zip type lookups.  _[Added in 0.5.14]_
 
 * **-S, --socket** *path*  
-  Specify the local domain socket for connecting with **[munged](Man-8-munged)**.
+  Specify the local socket for connecting with **[munged](Man-8-munged)**.
 
 ### Metadata Keys ###
 

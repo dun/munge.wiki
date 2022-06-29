@@ -29,10 +29,10 @@ By default, payload input is read from stdin and the credential is written to st
 * **-s, --string** *string*  
   Input payload from the specified string.
 
-* **-i, --input** *file*  
+* **-i, --input** *path*  
   Input payload from the specified file.
 
-* **-o, --output** *file*  
+* **-o, --output** *path*  
   Output the credential to the specified file.
 
 * **-c, --cipher** *string*  
@@ -65,11 +65,11 @@ By default, payload input is read from stdin and the credential is written to st
 * **-G, --gid** *gid*  
   Specify the group name or GID under which to request the credential.  This requires root privileges or the `CAP_SETGID` capability.  _[Added in 0.5.11]_
 
-* **-t, --ttl** *integer*  
+* **-t, --ttl** *seconds*  
   Specify the time-to-live (in seconds).  This controls how long the credential is valid once it has been encoded.  A value of 0 selects the default TTL.  A value of -1 selects the maximum allowed TTL.  Note that **[munged](Man-8-munged)** can impose a maximum allowable TTL for all credentials which may be smaller than this value.
 
 * **-S, --socket** *path*  
-  Specify the local domain socket for connecting with **[munged](Man-8-munged)**.
+  Specify the local socket for connecting with **[munged](Man-8-munged)**.
 
 ### Exit Status ###
 
