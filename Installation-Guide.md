@@ -187,17 +187,17 @@ The key file *${sysconfdir}/munge/munge.key* must be created before starting the
 
 Start the daemon automatically at boot:
 ```
-  $ sudo systemctl enable munge
+  $ sudo systemctl enable munge.service
 ```
 
 Start the daemon now:
 ```
-  $ sudo systemctl start munge
+  $ sudo systemctl start munge.service
 ```
 
 Stop the daemon:
 ```
-  $ sudo systemctl stop munge
+  $ sudo systemctl stop munge.service
 ```
 
 #### Init script ####
@@ -270,7 +270,7 @@ The munged daemon logs descriptive error messages when possible.  If munged fail
 
 * For systemd, check runtime status information for the munge unit:
 ```
-  $ sudo systemctl status --full munge
+  $ sudo systemctl status --full munge.service
 ```
 
 * For systemd, check the systemd journal:
