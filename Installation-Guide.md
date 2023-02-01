@@ -306,6 +306,9 @@ Some error conditions can be overridden by "forcing" the daemon.  Use the munged
 * `munge: Error: Failed to access "/run/munge/munge.socket.2": No such file or directory (Did you start munged?)`  
 The client was unable to connect to the munged daemon listening on the socket */run/munge/munge.socket.2*.  The daemon is likely not running.  Try starting it.  If it fails to start, check the log for an error message.
 
+* `munge: Error: Failed to access "/run/munge/munge.socket.2": Permission denied`  
+The client received a *permission denied* error when trying to connect to the munged daemon listening on the socket */run/munge/munge.socket.2*.  The permissions on the */run/munge* directory are likely incorrect; they should be 0755.  And the socket should have permissions 0777.
+
 * `unmunge: Error: Invalid credential`  
 The munged daemon decoding the credential is likely using a different key than the daemon that encoded it.  First check the key files for both daemons.  If they match, try restarting both daemons; since the key file is read when the daemon starts, a running daemon could be using a key that differs from the current contents of its key file.
 
