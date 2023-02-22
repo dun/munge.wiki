@@ -1,4 +1,4 @@
-The MUNGE test suite uses [Sharness](https://github.com/chriscool/sharness) for higher-level tests of the executables, and [libtap](https://github.com/zorgnax/libtap) for lower-level tests of the C internals.  Sharness tests reside in the `test/` directory, whereas libtap tests are located in the directories under `src/`.
+The MUNGE test suite uses [Sharness](https://github.com/chriscool/sharness) for higher-level tests of the executables, and [libtap](https://github.com/zorgnax/libtap) for lower-level tests of the C internals.  Sharness tests reside in the `tests/` directory, whereas libtap tests are located in the directories under `src/`.
 
 Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.html), outputting test results according to the [Test Anything Protocol](https://testanything.org/).  This TAP output can be fed into a [TAP Consumer](https://testanything.org/consumers.html) for further processing.
 
@@ -8,10 +8,10 @@ Both Sharness and libtap are [TAP Producers](https://testanything.org/producers.
 `make check root=/tmp/munge-test-$$ verbose=t`
 
 * Run the tests by using the `prove` command.  See the `prove(1)` manpage or [Perl docs](https://perldoc.perl.org/prove.html) for details.  
-`prove test/*.t`
+`prove tests/*.t`
 
 * Run an individual test directly.  Specify options by prepending shell variables to the command, or appending [command-line options](https://github.com/chriscool/sharness#command-line-options).  
-`test/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
+`tests/0010-basic.t --root=/tmp/munge-test-$$ --verbose`
 
 ## A note for package maintainers
 
@@ -58,7 +58,7 @@ Package maintainers adding the test suite to their build will probably want to u
 
 ## Troubleshooting
 
-* If tests fail, try running the test suite with `verbose=t` and examining `test/test-suite.log` afterwards for more information.  Search for lines beginning with `FAIL:`.
+* If tests fail, try running the test suite with `verbose=t` and examining `tests/test-suite.log` afterwards for more information.  Search for lines beginning with `FAIL:`.
 
 * If your current working directory (or one of its parent directories) has overly-permissive [permissions](Installation-Guide#securing-the-installation), you may see a multitude of errors noting various files and directories are _insecure_.  Try moving the trash directories to another filesystem such as `/tmp` (which should have its sticky-bit set) by running the test suite with `root=/tmp/munge-test-$$`.
 
