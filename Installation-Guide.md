@@ -170,18 +170,18 @@ All munged daemons within a security realm share a common key.  This key is used
 
 The [mungekey](Man-8-mungekey) executable is the key management utility.  To ensure the key file maintains the correct ownership and permissions, it should be run by the same user ID that will run the munged daemon process.  For example, to create a key:
 ```
-  $ sudo -u munge ${sbindir}/mungekey --verbose
+  $ sudo -u munge /usr/sbin/mungekey --verbose
 ```
 
-The key resides in *${sysconfdir}/munge/munge.key*.  This file must be owned by the same user ID that will run the munged daemon process, and its permissions should be set to 0600.  Additionally, this key file will need to be securely propagated (e.g., via `ssh`) to all hosts within the security realm.
+The key resides in */etc/munge/munge.key*.  This file must be owned by the same user ID that will run the munged daemon process, and its permissions should be set to 0600.  Additionally, this key file will need to be securely propagated (e.g., via `ssh`) to all hosts within the security realm.
 
 #### Setting command-line options ####
 
-When starting the daemon via systemd or the init script, command-line options to munged can be specified in the `OPTIONS` line of the sysconfig file (typically found in *${sysconfdir}/default/munge* or *${sysconfdir}/sysconfig/munge*).
+When starting the daemon via systemd or the init script, command-line options to munged can be specified in the `OPTIONS` line of the sysconfig file (typically found in */etc/default/munge* or */etc/sysconfig/munge*).
 
 ## Starting and stopping the daemon ##
 
-The key file *${sysconfdir}/munge/munge.key* must be created before starting the daemon.
+The key file */etc/munge/munge.key* must be created before starting the daemon.
 
 #### systemd ####
 
@@ -204,29 +204,29 @@ Stop the daemon:
 
 Systems utilizing init scripts typically start the daemon by passing the "start" command to the script.  The location of the script varies.  For example:
 ```
-  $ sudo ${sysconfdir}/init.d/munge start
+  $ sudo /etc/init.d/munge start
 ```
 
 Stopping the daemon is done similarly:
 ```
-  $ sudo ${sysconfdir}/init.d/munge stop
+  $ sudo /etc/init.d/munge stop
 ```
 
 #### Command-line ####
 
 Start the daemon from the command-line so it runs as a non-privileged user (e.g., "*munge*"):
 ```
-  $ sudo -u munge ${sbindir}/munged
+  $ sudo -u munge /usr/sbin/munged
 ```
 
 Stop the daemon with the `--stop` command-line option:
 ```
-  $ sudo -u munge ${sbindir}/munged --stop
+  $ sudo -u munge /usr/sbin/munged --stop
 ```
 
 Or stop the daemon by sending a `SIGTERM` to the munged process:
 ```
-  $ sudo -u munge kill $(cat ${runstatedir}/munge/munged.pid)
+  $ sudo -u munge kill $(cat /run/munge/munged.pid)
 ```
 
 Do not stop the daemon by sending a `SIGKILL` (i.e., `kill -9`).  That prevents the daemon from cleaning up -- updating its seed file, removing its pid file, removing its socket, etc.
@@ -261,7 +261,7 @@ The following steps can be performed to verify that the software is properly ins
 
 The default locations for the socket, key file, log file, pid file, and seed file are configured at build time.  These defaults are shown in brackets in the munged `--help` output:
 ```
-  $ ${sbindir}/munged --help
+  $ /usr/sbin/munged --help
 ```
 
 #### Check the log ####
@@ -283,7 +283,7 @@ The munged daemon logs descriptive error messages when possible.  If munged fail
   $ sudo journalctl _UID=$(id -u munge)
 ```
 
-* The munged daemon writes to *${localstatedir}/log/munge/munged.log* by default; but, the location of this file can be changed with the munged `--log-file` option.
+* The munged daemon writes to */var/log/munge/munged.log* by default; but, the location of this file can be changed with the munged `--log-file` option.
 
 * If munged is started with the `--syslog` option, log messages are instead written to `syslog` using the *daemon* facility value.  The name of the corresponding log file will vary depending on the syslog configuration.
 
@@ -291,14 +291,14 @@ The munged daemon logs descriptive error messages when possible.  If munged fail
 
 If munged fails to start, try running it in the foreground.  When run in this manner, log messages are written to stderr.  But remember to start munged as the appropriate user:
 ```
-  $ sudo -u munge ${sbindir}/munged --foreground
+  $ sudo -u munge /usr/sbin/munged --foreground
 ```
 
 #### "Force" the daemon to run (but use with caution!) ####
 
 Some error conditions can be overridden by "forcing" the daemon.  Use the munged `--force` option to override errors for an existing socket, a lack of PRNG entropy, and insecure file/directory permissions.  But use with caution as overriding these errors can affect security:
 ```
-  $ sudo -u munge ${sbindir}/munged --force
+  $ sudo -u munge /usr/sbin/munged --force
 ```
 
 #### Common errors ####
