@@ -63,6 +63,9 @@ When a credential is validated, **munged** first checks the message authenticati
 * **--key-file** *path*  
   Specify an alternate pathname to the key file.
 
+* **--listen-backlog** *integer*  
+  Specify the socket's listen backlog limit; note that the kernel may impose a lower limit.  A value of 0 uses the software default.  A value of -1 specifies `SOMAXCONN`, the maximum listen backlog queue length defined in `<sys/socket.h>`.  _[Added in 0.5.16]_
+
 * **--log-file** *path*  
   Specify an alternate pathname to the log file.  _[Added in 0.5.13]_
 
