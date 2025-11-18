@@ -40,7 +40,7 @@ The **munge_ctx_set()** function sets the value for the option *opt* associated 
 
 The **munge_ctx_create()** and **munge_ctx_copy()** functions return a newly allocated MUNGE context, or NULL on error.
 
-The **munge_ctx_strerror()** function returns a pointer to a NUL-terminated constant text string, or NULL if no error condition exists.  This string should not be freed or modified by the caller.
+The **munge_ctx_strerror()** function returns a pointer to a null-terminated constant text string, or NULL if no error condition exists.  This string should not be freed or modified by the caller.
 
 The **munge_ctx_get()** and **munge_ctx_set()** functions return **EMUNGE_SUCCESS** on success, or a MUNGE error number otherwise.
 
@@ -58,7 +58,7 @@ The following context options can be queried via **munge_ctx_get()** or specifie
   Get or set the compression type (see [Compression Types](#compression-types)).
 
 * **MUNGE_OPT_REALM**, _char *_  
-  Get or set the security realm, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.  *Not currently supported.*
+  Get or set the security realm, where the _char *_ type is a null-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.  *Not currently supported.*
 
 * **MUNGE_OPT_TTL**, *int*  
   Get or set the time-to-live (in seconds) (see [TTL Types](#ttl-types)).  This value controls how long the credential is valid once it has been encoded.
@@ -73,13 +73,19 @@ The following context options can be queried via **munge_ctx_get()** or specifie
   Get the time (in seconds since the epoch) at which the credential was decoded.  This option cannot be explicitly set.
 
 * **MUNGE_OPT_SOCKET**, _char *_  
-  Get or set the local domain socket for connecting with **[munged](Man-8-munged)**, where the _char *_ type is a NUL-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.
+  Get or set the local domain socket for connecting with **[munged](Man-8-munged)**, where the _char *_ type is a null-terminated character string.  The string returned by **munge_ctx_get()** should not be freed or modified by the caller.
 
 * **MUNGE_OPT_UID_RESTRICTION**, *uid_t*  
   Get or set the UID allowed to decode the credential (see [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective user ID of the process requesting the credential decode.
 
 * **MUNGE_OPT_GID_RESTRICTION**, *gid_t*  
   Get or set the GID allowed to decode the credential (see [UID & GID Types](#uid--gid-types)).  This value will be matched against the effective group ID of the process requesting the credential decode, as well as each supplementary group of which the effective user ID of that process is a member.
+
+* **MUNGE_OPT_IGNORE_TTL**, *int*  
+  Get or set the "ignore-ttl" flag.  If this is set to 1, TTL-related errors will be ignored.  **munge_decode()** will return **EMUNGE_SUCCESS** instead of **EMUNGE_CRED_EXPIRED**, **EMUNGE_CRED_REWOUND**, or **EMUNGE_CRED_REPLAYED**.  _[Added in 0.5.17]_
+
+* **MUNGE_OPT_IGNORE_REPLAY**, *int*  
+  Get or set the "ignore-replay" flag.  If this is set to 1, replay errors will be ignored.  **munge_decode()** will return **EMUNGE_SUCCESS** instead of **EMUNGE_CRED_REPLAYED**.  _[Added in 0.5.17]_
 
 ### Cipher Types ###
 
@@ -170,34 +176,60 @@ Refer to **[munge(3)](Man-3-munge#errors)** for a complete list of errors.
 The following example program illustrates the use of the MUNGE context to query the location of the **[munged](Man-8-munged)** domain socket.
 
 ```c
-  #include <stdio.h>                      /* for printf() */
-  #include <stdlib.h>                     /* for exit() */
+  #include <stdio.h>
+  #include <stdlib.h>
+  #include <unistd.h>
   #include <munge.h>
 
   int
   main (int argc, char *argv[])
   {
-      munge_ctx_t  ctx;
-      munge_err_t  err;
-      char        *str;
+      munge_ctx_t ctx;
+      munge_err_t err;
+      char *str;
+      char buf[4096];
+      uid_t uid;
+      gid_t gid;
 
-      if (!(ctx = munge_ctx_create ())) {
-          fprintf (stderr, "ERROR: Unable to create MUNGE context\n");
-          exit (1);
+      ctx = munge_ctx_create ();
+      if (ctx == NULL) {
+          fprintf (stderr, "Error: Failed to create munge ctx\n");
+          exit (EXIT_FAILURE);
       }
+      /*  Query the socket name.  Note that the returned 'str' resides
+       *    in the 'ctx' and will be de-allocated via munge_ctx_destroy().
+       */
       err = munge_ctx_get (ctx, MUNGE_OPT_SOCKET, &str);
-
       if (err != EMUNGE_SUCCESS) {
-          fprintf (stderr, "ERROR: %s\n", munge_ctx_strerror (ctx));
-          exit (1);
+          fprintf (stderr, "Error: Failed to get munge socket name: %s\n",
+                  munge_ctx_strerror (ctx));
+          exit (EXIT_FAILURE);
       }
       printf ("socket=%s\n", str);
-      /*
-       *  Note that 'str' is not to be free()d since
-       *    it points to a string within the 'ctx'.
+
+      /*  Read and decode a credential from the standard input.
+       *  Ignore expired, rewound, and replayed errors.
        */
+      err = munge_ctx_set (ctx, MUNGE_OPT_IGNORE_TTL, 1);
+      if (err != EMUNGE_SUCCESS) {
+          fprintf (stderr, "Error: Failed to set ignore-ttl opt: %s\n",
+                  munge_ctx_strerror (ctx));
+          exit (EXIT_FAILURE);
+      }
+      if (fgets (buf, sizeof (buf), stdin) == NULL) {
+          fprintf (stderr, "Error: Failed to read credential\n");
+          exit (EXIT_FAILURE);
+      }
+      err = munge_decode (buf, ctx, NULL, NULL, &uid, &gid);
+      if (err != EMUNGE_SUCCESS) {
+          fprintf (stderr, "Error: Failed to decode credential: %s\n",
+                  munge_ctx_strerror (ctx));
+          exit (EXIT_FAILURE);
+      }
+      printf ("uid=%d gid=%d\n", uid, gid);
+
       munge_ctx_destroy (ctx);
-      exit (0);
+      exit (EXIT_SUCCESS);
   }
 ```
 

@@ -47,6 +47,12 @@ By default, the credential is read from stdin and the metadata and payload are w
 * **-S, --socket** *path*  
   Specify the local socket for connecting with **[munged](Man-8-munged)**.
 
+* **--ignore-ttl**  
+  Ignore expired, rewound, and replayed errors.  _[Added in 0.5.17]_
+
+* **--ignore-replay**  
+  Ignore replayed errors.  _[Added in 0.5.17]_
+
 ### Metadata Keys ###
 
 The following metadata keys are supported.

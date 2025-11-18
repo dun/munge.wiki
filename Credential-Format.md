@@ -7,7 +7,7 @@ The MUNGE v3 credential format is as follows:
 | U | 08b : message authentication code type (munge_mac_t)       | U |
 | T | 08b : compression type (munge_zip_t)                       | T |
 | E | 08b : length (in bytes) of security realm string           | E |
-| R | var : security realm string (w/o terminating null)         | R |
+| R | var : security realm string (w/o terminating null byte)    | R |
 |   | var : cipher IV (initialization vector)                    |   |
 +---+------------------------------------------------------------+---+
 | M | var : MAC (message authentication code)                    | M |

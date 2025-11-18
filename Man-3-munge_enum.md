@@ -22,13 +22,13 @@ The **munge_enum_is_valid()** function checks if the given value *val* is a vali
 
 The **munge_enum_int_to_str()** function converts the MUNGE enumeration *val* of the specified type _type_ into a text string.
 
-The **munge_enum_str_to_int()** function converts the NUL-terminated case-insensitive string *str* into the corresponding MUNGE enumeration of the specified type *type*.
+The **munge_enum_str_to_int()** function converts the null-terminated case-insensitive string *str* into the corresponding MUNGE enumeration of the specified type *type*.
 
 ### Return Value ###
 
 The **munge_enum_is_valid()** function returns non-zero if the given value *val* is a valid enumeration.
 
-The **munge_enum_int_to_str()** function returns a NUL-terminated constant text string, or NULL on error; this string should not be freed or modified by the caller.
+The **munge_enum_int_to_str()** function returns a null-terminated constant text string, or NULL on error; this string should not be freed or modified by the caller.
 
 The **munge_enum_str_to_int()** function returns a MUNGE enumeration on success (i.e., >= 0), or -1 on error.
 
@@ -54,22 +54,22 @@ Refer to **[munge(3)](Man-3-munge#errors)** for a complete list of errors.
 The following example program illustrates how a list of available cipher types can be queried.
 
 ```c
-  #include <stdio.h>                      /* for printf() */
-  #include <stdlib.h>                     /* for exit() */
+  #include <stdio.h>
+  #include <stdlib.h>
   #include <munge.h>
 
   int
   main (int argc, char *argv[])
   {
-      int           i;
-      const char   *p;
-      munge_enum_t  t = MUNGE_ENUM_CIPHER;
+      int i;
+      const char *p;
+      munge_enum_t t = MUNGE_ENUM_CIPHER;
 
       for (i = 0; (p = munge_enum_int_to_str (t, i)) != NULL; i++) {
           if (munge_enum_is_valid (t, i)) {
               printf ("%2d = %s\n", i, p);
           }
       }
-      exit (0);
+      exit (EXIT_SUCCESS);
   }
 ```

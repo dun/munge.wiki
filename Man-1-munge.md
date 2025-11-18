@@ -8,7 +8,7 @@ munge -- MUNGE credential encoder
 
 ### Description ###
 
-The **munge** program creates an MUNGE credential containing the UID and GID of the calling process.  Additional payload data can be encapsulated in as well.  The returned credential can be passed to another process which can validate its contents (e.g., via the **[unmunge](Man-1-unmunge)** program).  This allows an unrelated and potentially remote process to ascertain the identity of the calling process.
+The **munge** program creates an MUNGE credential containing the UID and GID of the calling process.  Additional payload data (up to 1 MB) can be encapsulated in as well.  The returned credential can be passed to another process which can validate its contents (e.g., via the **[unmunge](Man-1-unmunge)** program).  This allows an unrelated and potentially remote process to ascertain the identity of the calling process.
 
 By default, payload input is read from stdin and the credential is written to stdout.
 
