@@ -104,10 +104,10 @@ Credentials can be encrypted using the secret key shared by all **[munged](Man-8
   Specify the [CAST5](https://wikipedia.org/wiki/CAST-128) cipher designed by Carlisle Adams and Stafford Tavares.  This cipher has a 64-bit block-size and a variable key length.  MUNGE uses it with a 128-bit key in CBC mode.
 
 * **MUNGE_CIPHER_AES128**  
-  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it here with a 128-bit key in CBC mode.
+  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it with a 128-bit key in CBC mode.
 
 * **MUNGE_CIPHER_AES256**  
-  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it here with a 256-bit key in CBC mode.  Currently, **MUNGE_CIPHER_AES256** requires the use of **MUNGE_MAC_SHA256**.  _[Added in 0.5.5]_
+  Specify the [AES](https://wikipedia.org/wiki/Advanced_Encryption_Standard) (Advanced Encryption Standard) cipher, also known as Rijndael.  It was designed by Joan Daemen and Vincent Rijmen.  This cipher has a 128-bit block-size and a key length of 128, 192, or 256 bits.  MUNGE uses it with a 256-bit key in CBC mode.  It requires the use of a MAC whose digest size is at least 256 bits (e.g., **MUNGE_MAC_SHA256** or **MUNGE_MAC_SHA512**).  _[Added in 0.5.5]_
 
 ### MAC Types ###
 
