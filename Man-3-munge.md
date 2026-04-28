@@ -95,7 +95,7 @@ The following example program illustrates the use of a MUNGE credential to ascer
 ```c
   #include <stdio.h>
   #include <stdlib.h>
-  #include <unistd.h>
+  #include <sys/types.h>
   #include <munge.h>
 
   int

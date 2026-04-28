@@ -178,7 +178,7 @@ The following example program illustrates the use of the MUNGE context to query 
 ```c
   #include <stdio.h>
   #include <stdlib.h>
-  #include <unistd.h>
+  #include <sys/types.h>
   #include <munge.h>
 
   int
