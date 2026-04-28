@@ -226,7 +226,7 @@ The following example program illustrates the use of the MUNGE context to query 
                   munge_ctx_strerror (ctx));
           exit (EXIT_FAILURE);
       }
-      printf ("uid=%d gid=%d\n", uid, gid);
+      printf ("uid=%u gid=%u\n", (unsigned) uid, (unsigned) gid);
 
       munge_ctx_destroy (ctx);
       exit (EXIT_SUCCESS);

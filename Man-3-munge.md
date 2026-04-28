@@ -119,7 +119,7 @@ The following example program illustrates the use of a MUNGE credential to ascer
           fprintf (stderr, "ERROR: %s\n", munge_strerror (err));
           exit (EXIT_SUCCESS);
       }
-      printf ("uid=%d gid=%d\n", uid, gid);
+      printf ("uid=%u gid=%u\n", (unsigned) uid, (unsigned) gid);
       free (cred);
       exit (0);
   }
